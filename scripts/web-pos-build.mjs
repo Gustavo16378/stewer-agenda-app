@@ -115,6 +115,9 @@ const DESCRICAO =
 const META = [
   `<meta name="description" content="${DESCRICAO}"/>`,
   `<meta name="theme-color" content="#0C0C0C"/>`,
+  // Aplica o tema salvo antes do app carregar: a barra do Chrome e o fundo ja nascem
+  // na cor certa, sem piscar. Sem escolha salva, segue o sistema (o padrao do app).
+  `<script>try{var p=localStorage.getItem('stewer.tema'),d=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.querySelector('meta[name="theme-color"]').setAttribute('content',d?'#0C0C0C':'#F2EDE5')}catch(e){}</script>`,
   `<meta property="og:type" content="website"/>`,
   `<meta property="og:site_name" content="Stewer Gabriel"/>`,
   `<meta property="og:locale" content="pt_BR"/>`,

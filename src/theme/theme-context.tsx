@@ -86,7 +86,20 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // (titulo some sobre a foto). Garante a classe a partir do tema efetivo.
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
-    document.documentElement.classList.toggle('dark', tema === 'dark');
+    const raiz = document.documentElement;
+    raiz.classList.toggle('dark', tema === 'dark');
+    // A barra do Chrome e o fundo por tras do app acompanham o tema escolhido.
+    const fundo = CORES[tema].canvas;
+    raiz.style.backgroundColor = fundo;
+    document.body.style.backgroundColor = fundo;
+    raiz.style.colorScheme = tema;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+    }
+    meta.content = fundo;
   }, [tema]);
 
   const alternarTema = useCallback(() => {
