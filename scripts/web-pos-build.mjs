@@ -115,6 +115,10 @@ const DESCRICAO =
 const META = [
   `<meta name="description" content="${DESCRICAO}"/>`,
   `<meta name="theme-color" content="#0C0C0C"/>`,
+  // O fundo da pagina tem a cor do app: rolando ate o fim, ou com a barra do Chrome
+  // sumindo, aparecia o branco do navegador por baixo. overscroll-behavior tira o
+  // "puxa e volta" que deixava ver esse fundo, e a altura acompanha a tela (dvh).
+  `<style id="fundo-da-casa">html,body{background:#F2EDE5;overscroll-behavior:none}html.dark,html.dark body{background:#0C0C0C}@supports(height:100dvh){html:root,html body,html #root{height:100dvh}}</style>`,
   // Aplica o tema salvo antes do app carregar: a barra do Chrome e o fundo ja nascem
   // na cor certa, sem piscar. Sem escolha salva, segue o sistema (o padrao do app).
   `<script>try{var p=localStorage.getItem('stewer.tema'),d=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.querySelector('meta[name="theme-color"]').setAttribute('content',d?'#0C0C0C':'#F2EDE5')}catch(e){}</script>`,
