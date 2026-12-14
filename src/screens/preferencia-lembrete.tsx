@@ -1,6 +1,7 @@
 /**
  * Lembrete de horario por e-mail: liga e desliga. So aparece para o cliente, que e
- * quem recebe. A API manda o lembrete entre 23 e 24 horas antes do horario.
+ * quem recebe. A API manda o lembrete um dia antes, 1 hora antes e 30 minutos antes do
+ * horario. A confirmacao de horario marcado chega por e-mail mesmo com ele desligado.
  */
 import { useState } from 'react';
 import { Text, View } from 'react-native';
@@ -41,7 +42,7 @@ export function PreferenciaLembrete() {
       <Text className="mt-2 font-sans text-help text-ink/42">
         {falhou
           ? 'Não deu para salvar agora. Tente de novo.'
-          : 'Um dia antes do horário, no seu e-mail.'}
+          : 'Um dia antes, 1 hora antes e 30 minutos antes do horário, no seu e-mail.'}
       </Text>
     </View>
   );
